@@ -114,6 +114,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commit Style
 
+本项目由一人维护，默认直接在 `main` 提交，需要推送时推送到 `origin/main`。仅在维护者明确要求时创建 PR。完整约定见 [仓库提交规范](AGENTS.md#提交与拉取请求规范)。
+
 简洁中文标题：`新增…`、`修复…`、`优化…`。每个提交只包含一项逻辑完整的改动。涉及生成数据时必须同时提交重新生成的文件。
 
 ## Third-Party Notices
