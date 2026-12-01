@@ -254,7 +254,7 @@ npm run dev
 
 ### 依赖安全维护
 
-`minimatch` 通过 `overrides` 固定为 `11.0.3`，修复 [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) 的模式预处理放大问题。此覆盖同时作用于 ESLint 与 TypeScript ESLint 的传递依赖；上游依赖范围更新后应重新评估是否移除。升级时必须验证 lint、类型检查、完整测试和 Pages 子路径构建，不使用 `npm audit fix --force` 自动降级 ESLint，也不跳过开发依赖审计。
+`minimatch` 通过 `overrides` 固定为 `11.0.10`，修复 [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) 的模式预处理放大问题。此覆盖同时作用于 ESLint 与 TypeScript ESLint 的传递依赖；上游依赖范围更新后应重新评估是否移除。升级时必须验证 lint、类型检查、完整测试和 Pages 子路径构建，不使用 `npm audit fix --force` 自动降级 ESLint，也不跳过开发依赖审计。 Cloudflare 开发工具使用的 `ws` 8.x 统一锁定至 `8.23.1`，覆盖其间接依赖固定的旧版本。
 
 当前工具链使用 Vite 8.3.5、Vinext 1.4.0、React / React DOM / React Server DOM Webpack 19.3.1、Cloudflare Vite 插件 1.66.0 和 Wrangler 4.156.0。Vinext 的 React 与 RSC peer 依赖需要一起升级。开发与构建通过 `vite dev` / `vite build` 运行 Vinext 插件；测试服务器使用 Vite 的 `--host` 参数，本地生产预览使用 `vite preview`，在 Workers 运行时加载构建产物；渲染测试通过真实预览 HTTP 响应验证页面，不再把 Workers bundle 直接导入 Node。更新后需重新运行两种构建与浏览器回归，不使用会降级框架的 `npm audit fix --force`。
 
