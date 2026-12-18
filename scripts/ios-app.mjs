@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 
@@ -17,6 +17,7 @@ if (!env.DEVELOPER_DIR && existsSync("/Applications/Xcode.app/Contents/Developer
 // Reuse the team selected in the ignored, generated Xcode project. Never
 // persist an Apple account identifier or signing team in tracked config.
 const projectFile = "src-tauri/gen/apple/wubi-practice.xcodeproj/project.pbxproj";
+const appIconSet = "src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset";
 if (!env.APPLE_DEVELOPMENT_TEAM && existsSync(projectFile)) {
   const teams = [...readFileSync(projectFile, "utf8").matchAll(/DEVELOPMENT_TEAM = ([A-Z0-9]+);/g)].map((match) => match[1]);
   if (new Set(teams).size === 1) env.APPLE_DEVELOPMENT_TEAM = teams[0];
@@ -29,6 +30,9 @@ function run(command, args) {
 }
 function available(command, args) {
   return spawnSync(command, args, { env, stdio: "ignore" }).status === 0;
+}
+function syncAppIcons() {
+  cpSync("src-tauri/icons/ios", appIconSet, { recursive: true });
 }
 if (action === "web") {
   run(process.execPath, ["--import", "./scripts/app-build-env.mjs", "node_modules/next/dist/bin/next", "build"]);
@@ -54,6 +58,8 @@ if (action === "web") {
     const options = action === "open" ? ["dev", "--open", "--no-watch"]
       : action === "simulator" ? ["build", "--target", "aarch64-sim", "--no-sign"]
       : [action];
+    if (action !== "init") syncAppIcons();
     run(process.execPath, ["node_modules/@tauri-apps/cli/tauri.js", "ios", ...options, ...extra]);
+    if (action === "init") syncAppIcons();
   }
 }
